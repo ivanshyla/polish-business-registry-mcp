@@ -1,0 +1,313 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "CleanWhale Polish Business Registry Open API",
+        "version": "1.0.0",
+        "description": "Public, zero-auth REST API over 1.7M+ Polish companies (KRS & CEIDG): registry trust scores, Ministry of Finance CIT financials (2020\u20132025), VAT white list, CRBR beneficial owners (RODO-safe), KRS Odpis Pe\u0142ny board/history, BZP public tenders, KNF warnings, MSWiA/EU/UN sanctions, SAOS court rulings, patents, and live Tailwind Score.",
+        "contact": {
+            "url": "https://ranking.cleanwhale.pl/mcp"
+        }
+    },
+    "servers": [
+        {
+            "url": "https://ranking.cleanwhale.pl"
+        }
+    ],
+    "paths": {
+        "/api/v1/stats": {
+            "get": {
+                "operationId": "getRegistryStats",
+                "summary": "Get live Polish registry dataset statistics",
+                "responses": {
+                    "200": {
+                        "description": "Live counts across KRS, CEIDG, CIT, CRBR, BZP, KNF, and Tailwind Score"
+                    }
+                }
+            }
+        },
+        "/api/v1/search": {
+            "get": {
+                "operationId": "searchPolishCompanies",
+                "summary": "Search 801k KRS companies and 904k CEIDG sole traders by name, NIP, KRS, or REGON",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Company name, NIP (10 digits), KRS, or REGON"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 20,
+                            "minimum": 1,
+                            "maximum": 50
+                        }
+                    },
+                    {
+                        "name": "include_jdg",
+                        "in": "query",
+                        "schema": {
+                            "type": "boolean",
+                            "default": true
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Matched KRS companies and JDG sole traders"
+                    }
+                }
+            }
+        },
+        "/api/v1/company/{id}": {
+            "get": {
+                "operationId": "getCompanyProfile",
+                "summary": "Get full due-diligence profile for a Polish KRS company by KRS, NIP, or REGON",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "10-digit KRS, 10-digit NIP, or 9/14-digit REGON"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Full Polish KRS company dossier"
+                    },
+                    "404": {
+                        "description": "Company not found"
+                    }
+                }
+            }
+        },
+        "/api/v1/jdg/{nip}": {
+            "get": {
+                "operationId": "getJdgProfile",
+                "summary": "Get Polish CEIDG sole trader (JDG) profile by 10-digit NIP",
+                "parameters": [
+                    {
+                        "name": "nip",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "10-digit Polish NIP"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "CEIDG sole trader profile and VAT status"
+                    },
+                    "404": {
+                        "description": "Sole trader not found"
+                    }
+                }
+            }
+        },
+        "/api/v1/risk/{id}": {
+            "get": {
+                "operationId": "checkCompanyRisk",
+                "summary": "Fast KYB compliance & risk screening (sanctions, KNF warnings, KRS debt/insolvency, VAT)",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "KRS, NIP, or REGON"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Structured risk verdict and compliance flags"
+                    }
+                }
+            }
+        },
+        "/api/v1/company/{id}/tailwind-score": {
+            "get": {
+                "operationId": "getCompanyTailwindScore",
+                "summary": "Get live Tailwind Score (customer review reliability 0\u2013100 & 1\u20132\u2605 Issue Rate)",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "KRS or NIP"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Live Tailwind Score payload or unmatched indicator"
+                    }
+                }
+            }
+        },
+        "/api/v1/rankings/cit": {
+            "get": {
+                "operationId": "listTopCitCompanies",
+                "summary": "List largest Polish companies by Ministry of Finance CIT revenue, profit, or tax due",
+                "parameters": [
+                    {
+                        "name": "year",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 2025
+                        }
+                    },
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "revenue",
+                                "tax",
+                                "profit"
+                            ],
+                            "default": "revenue"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "minimum": 1,
+                            "maximum": 100
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Top CIT companies list"
+                    }
+                }
+            }
+        },
+        "/api/v1/rankings/new-companies": {
+            "get": {
+                "operationId": "listNewCompanies",
+                "summary": "List newly registered Polish KRS companies (filterable by city and date)",
+                "parameters": [
+                    {
+                        "name": "city",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Polish city slug, e.g. warszawa, krakow, wroclaw"
+                    },
+                    {
+                        "name": "since",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "default": "2026-01-01"
+                        },
+                        "description": "ISO date YYYY-MM-DD"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "minimum": 1,
+                            "maximum": 100
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Newest KRS registrations"
+                    }
+                }
+            }
+        },
+        "/api/v1/rankings/bzp": {
+            "get": {
+                "operationId": "listBzpContractors",
+                "summary": "List top Polish public procurement contractors from BZP",
+                "parameters": [
+                    {
+                        "name": "sort",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "count",
+                                "value"
+                            ],
+                            "default": "count"
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 25,
+                            "minimum": 1,
+                            "maximum": 100
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Top public tender contractors"
+                    }
+                }
+            }
+        },
+        "/api/v1/warnings/knf": {
+            "get": {
+                "operationId": "listKnfWarnings",
+                "summary": "Search Polish Financial Supervision Authority (KNF) public warning list",
+                "parameters": [
+                    {
+                        "name": "q",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "Optional entity name, KRS, or NIP filter"
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "default": 30,
+                            "minimum": 1,
+                            "maximum": 100
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "KNF public warning entries"
+                    }
+                }
+            }
+        }
+    }
+}

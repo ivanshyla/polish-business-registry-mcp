@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "pl.cleanwhale.ranking/polish-business-registry",
+  "description": "Free zero-auth MCP server for Polish business registries: 1.7M+ KRS companies & CEIDG sole proprietorships, VAT White List, CRBR beneficiaries, MF CIT financials, BZP tenders, KNF warnings, and sanctions.",
+  "websiteUrl": "https://ranking.cleanwhale.pl/api-docs",
+  "repository": {
+    "url": "https://github.com/ivanshyla/polish-business-registry-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ranking.cleanwhale.pl/mcp"
+    }
+  ]
+}
