@@ -19,15 +19,17 @@ Free, zero-auth remote **Model Context Protocol (MCP)** server and **Open REST A
 
 | Source | Coverage |
 |---|---|
-| **KRS** (National Court Register) | ~802,000 companies (`sp. z o.o.`, `S.A.`, foundations, associations) |
-| **CEIDG** (Sole Proprietorships / JDG) | ~905,000 active businesses |
+| **KRS** (National Court Register) | 804,700+ companies (`sp. z o.o.`, `S.A.`, foundations, associations) |
+| **CEIDG** (Sole Proprietorships / JDG) | 942,100+ active businesses |
 | **MF White List VAT** (`wl-api.mf.gov.pl`) | Active/exempt VAT status, restoration flags, verified bank account counts |
-| **CRBR** (Ultimate Beneficial Owners) | 40,600+ companies (100% GDPR/RODO-safe: PESEL & DOB strictly stripped) |
+| **CRBR** (Ultimate Beneficial Owners) | 139,800+ companies (100% GDPR/RODO-safe: PESEL & DOB strictly stripped) |
 | **MF CIT** (Ministry of Finance Tax Disclosures) | 10,800+ large taxpayers (2020–2025 revenues, costs, income, CIT due) |
-| **BZP** (Public Procurement Awards) | 210,000+ won public tenders |
-| **KNF** (Financial Supervision Authority) | 327 public warnings |
+| **BZP** (Public Procurement Awards) | 227,200+ won public tenders across 36,900+ contractors |
+| **KRS Risk Events** (Sections 4–6) | 47,700+ bankruptcy, liquidation, restructuring & arrear records |
+| **UDT F-gazy Certificates** | 18,890+ active HVAC/refrigeration enterprise certificates |
+| **KNF** (Financial Supervision Authority) | 326 public warnings |
 | **Sanctions** (MSWiA / EU / UN) | Active sanctions screening |
-| **Tailwind Score** | Live review reliability & 1–2★ complaint rate proxy |
+| **Tailwind Score** | 2,180+ matched companies with live review reliability & 1–2★ complaint rate |
 
 ---
 
@@ -65,7 +67,7 @@ curl -sS -X POST https://ranking.cleanwhale.pl/mcp \
     "method": "tools/call",
     "params": {
       "name": "check_company_risk",
-      "arguments": { "id": "0000868230" }
+      "arguments": { "identifier": "0000868230" }
     }
   }'
 ```
@@ -74,14 +76,14 @@ curl -sS -X POST https://ranking.cleanwhale.pl/mcp \
 
 ## Available MCP Tools (9)
 
-1. `search_companies` — Search Polish KRS companies and CEIDG sole proprietorships by name, NIP, KRS, REGON, or city.
-2. `get_company_profile` — Full due-diligence profile by KRS or NIP (KRS, VAT, CRBR beneficiaries without PESEL/DOB, MF CIT financials, BZP tenders, SAOS judgments, patents, filings, KNF/sanctions).
+1. `search_polish_companies` — Search Polish KRS companies and CEIDG sole proprietorships by name, NIP, KRS, or REGON.
+2. `get_company_profile` — Full due-diligence profile by KRS, NIP, or REGON (KRS, VAT, CRBR beneficiaries without PESEL/DOB, MF CIT financials, BZP tenders, SAOS judgments, patents, filings, KNF/sanctions).
 3. `get_jdg_profile` — Sole proprietorship (CEIDG / JDG) profile by 10-digit NIP.
 4. `check_company_risk` — Rapid KYB risk screening (KNF warnings, MSWiA/EU/UN sanctions, KRS arrears/liquidation/bankruptcy sections 4–6, VAT status, filing delays).
-5. `get_tailwind_score` — Live customer review reliability score (`0–100`, grade, 1–2★ Issue Rate, 3-month pulse) via Tailwind Score.
+5. `get_company_tailwind_score` — Live customer review reliability score (`0–100`, grade, 1–2★ Issue Rate, 3-month pulse) via Tailwind Score.
 6. `list_top_cit_companies` — Top Polish companies ranked by revenue/profit/CIT tax (MF CIT 2020–2025).
-7. `list_new_companies` — Newly registered Polish companies (KRS & CEIDG 2026), filterable by city.
-8. `list_bzp_winners` — Top public procurement winners from Biuletyn Zamówień Publicznych.
+7. `list_new_companies` — Newly registered Polish companies (KRS), filterable by city and date.
+8. `list_bzp_contractors` — Top public procurement contractors from Biuletyn Zamówień Publicznych.
 9. `list_knf_warnings` — Official KNF public warnings list (filterable by name/NIP/KRS).
 
 ### MCP Resources (2)
